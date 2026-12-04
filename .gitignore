@@ -7,3 +7,5 @@ riderModule.iml
 .docker/
 
 TestResults/
+
+.idea
