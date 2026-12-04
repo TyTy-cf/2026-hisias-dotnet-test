@@ -1,0 +1,125 @@
+@host = http://localhost:5080
+
+### Liste des jeux
+GET {{host}}/api/games
+
+### Liste filtrée par genre
+GET {{host}}/api/games?genre=action
+
+### Détail d'un jeu
+GET {{host}}/api/games/1
+
+### Avis modérés d'un jeu
+GET {{host}}/api/games/1/reviews?onlyModerated=true
+
+### Créer un avis
+POST {{host}}/api/games/1/reviews
+Content-Type: application/json
+
+{
+  "gamerId": 150,
+  "rating": 17,
+  "description": "Très bon jeu, je recommande !"
+}
+
+### Modérer un avis
+POST {{host}}/api/reviews/1/moderate
+Content-Type: application/json
+
+{
+  "moderatorId": 1
+}
+
+### Santé de l'application (+ connexion DB)
+GET {{host}}/health
+
+### Supprimer un avis
+DELETE {{host}}/api/reviews/1
+
+### Avis en attente de modération (paginé)
+GET {{host}}/api/reviews/pending?page=1&pageSize=10
+
+### Créer un jeu
+POST {{host}}/api/games
+Content-Type: application/json
+
+{
+  "name": "Mon Jeu",
+  "description": "Description du jeu",
+  "image": "mon-jeu.png",
+  "publishedAt": "2024-05-01",
+  "genreId": 1,
+  "publisherId": 1,
+  "classificationId": 1,
+  "businessModelId": 1,
+  "moderatorId": 1,
+  "platformIds": [1, 2]
+}
+
+### Modifier un jeu
+PUT {{host}}/api/games/22
+Content-Type: application/json
+
+{
+  "name": "Mon Jeu (édition GOTY)",
+  "description": "Description du jeu",
+  "image": "mon-jeu.png",
+  "publishedAt": "2024-05-01",
+  "genreId": 2,
+  "publisherId": 1,
+  "classificationId": 1,
+  "businessModelId": 1,
+  "moderatorId": 1,
+  "platformIds": [3]
+}
+
+### Supprimer un jeu
+DELETE {{host}}/api/games/22
+
+### Genres (même chose pour /api/platforms, /api/publishers, /api/classifications, /api/business-models)
+GET {{host}}/api/genres
+
+### Créer un genre
+POST {{host}}/api/genres
+Content-Type: application/json
+
+{
+  "name": "Rogue-lite"
+}
+
+### Renommer un genre
+PUT {{host}}/api/genres/17
+Content-Type: application/json
+
+{
+  "name": "Roguelike"
+}
+
+### Supprimer un genre
+DELETE {{host}}/api/genres/17
+
+### Rechercher des joueurs (paginé)
+GET {{host}}/api/gamers?search=bar&page=1&pageSize=20
+
+### Détail d'un joueur
+GET {{host}}/api/gamers/180
+
+### Avis d'un joueur
+GET {{host}}/api/gamers/180/reviews
+
+### Inscrire un joueur
+POST {{host}}/api/gamers
+Content-Type: application/json
+
+{
+  "email": "nouveau@test.fr",
+  "nickname": "nouveau",
+  "password": "motdepasse",
+  "birthAt": "2000-01-01"
+}
+
+### Modérateurs
+GET {{host}}/api/moderators
+
+### Détail d'un modérateur
+GET {{host}}/api/moderators/1
